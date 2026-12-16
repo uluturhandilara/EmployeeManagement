@@ -189,28 +189,3 @@ Ya da IntelliJ'de `EmployeeManagementApplication` sınıfını Run ile çalışt
 
 Uygulama `http://localhost:8080` adresinde ayağa kalkar. `ddl-auto: update` ayarı sayesinde `employee_management` tablosu ilk açılışta otomatik oluşturulur.
 
-### 4. Tabloyu kontrol et (isteğe bağlı)
-
-```bash
-docker exec -it employee-postgres psql -U postgres -d employee_db
-```
-
-```sql
-\dt
-\d employee_management
-SELECT * FROM employee_management;
-```
-
-## Geliştirme Notları
-
-- **Şema yönetimi:** `ddl-auto: update` yeni alanları tabloya ekler, ancak Entity'den silinen ya da adı değişen alanları veritabanından silmez. İleride şema değişikliklerini Flyway veya Liquibase ile yönetmek planlanabilir.
-- **Hata yönetimi:** `ResourceNotFoundException` sınıfı (404 Not Found) oluşturuldu. Ancak Service katmanı şu an kayıt bulunamadığında genel `RuntimeException` fırlatıyor ve bu durumda API `500` dönüyor. Bir sonraki adımda Service içinde `ResourceNotFoundException` kullanılarak doğru `404` cevabı döndürülecek.
-
-## Yapılacaklar
-
-- [ ] Service katmanında `ResourceNotFoundException` kullanmak
-- [ ] İstek doğrulaması (`@Valid`, `@NotBlank`, `@Email`)
-- [ ] Global hata yönetimi (`@ControllerAdvice`)
-- [ ] Unit ve integration testleri
-- [ ] Flyway ile veritabanı migration
-- [ ] `docker-compose.yml` ile tek komutla kurulum
