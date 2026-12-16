@@ -163,8 +163,8 @@ Proje kök dizininde bir `.env` dosyası oluştur:
 
 ```properties
 DB_URL=jdbc:postgresql://localhost:5432/employee_db
-DB_USERNAME=postgres
-DB_PASSWORD=postgres
+DB_USERNAME=***
+DB_PASSWORD=***
 ```
 
 `application.yaml` bu değerleri şu şekilde okur:
