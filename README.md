@@ -141,8 +141,8 @@ Cevap (`201 Created`):
 
 ```bash
 docker run --name employee-postgres \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_USER=*** \
+  -e POSTGRES_PASSWORD=*** \
   -e POSTGRES_DB=employee_db \
   -p 5432:5432 \
   -v employee-pgdata:/var/lib/postgresql/data \
